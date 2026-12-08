@@ -8,8 +8,8 @@ on:
 env:
   AWS_REGION: us-east-1
   ECR_REPOSITORY: cicd-first
-  EKS_CLUSTER: zidd-3
-  ECR_REGISTRY: 462096274890.dkr.ecr.us-east-1.amazonaws.com
+  EKS_CLUSTER: test
+  ECR_REGISTRY: 699258777180.dkr.ecr.us-east-1.amazonaws.com
 
 jobs:
 
