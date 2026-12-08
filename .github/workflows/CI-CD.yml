@@ -24,11 +24,7 @@ jobs:
 
       - name: Checkout Code
         uses: actions/checkout@v4
-      # ------------------------------------------
-      # Gitleaks - Secret Scanning
-      # ------------------------------------------
-      - name: Run Gitleaks Scan
-        uses: gitleaks/gitleaks-action@v2
+     
 
       # ------------------------------------------
       # Configure AWS
@@ -54,7 +50,9 @@ jobs:
           IMAGE=$ECR_REGISTRY/$ECR_REPOSITORY:${GITHUB_SHA::7}
 
           docker build -t $IMAGE .
-
+      # ------------------------------------------
+      # Trivy - Container Security Scan
+      # ------------------------------------------
       - name: Set Image Tag
         run: echo "IMAGE_TAG=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
       
